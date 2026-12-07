@@ -34,6 +34,13 @@ public partial class ListPage : ContentPage, IQueryAttributable
             return;
         }
 
+        if (slist.Budget <= 0)
+        {
+            await DisplayAlertAsync("Date incorecte",
+                "Bugetul trebuie să fie un număr pozitiv.", "OK");
+            return;
+        }
+
         slist.Date = DateTime.Now;
         try
         {
