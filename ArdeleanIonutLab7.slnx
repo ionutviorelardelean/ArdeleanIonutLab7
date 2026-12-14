@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="ArdeleanIonutLab7.csproj" />
+  <Project Path="ShoppingListAPI/ShoppingListAPI.csproj" />
 </Solution>
