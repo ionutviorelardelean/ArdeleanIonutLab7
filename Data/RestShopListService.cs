@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using ArdeleanIonutLab7.Models;
 
@@ -18,12 +19,22 @@ public class RestShopListService : IShopListService
         return await client.GetFromJsonAsync<List<ShopList>>("api/shoplists") ?? [];
     }
 
+    // GET api/shoplists/search?text=... → listele a caror descriere contine textul
+    public async Task<List<ShopList>> SearchShopListsAsync(string text)
+    {
+        return await client.GetFromJsonAsync<List<ShopList>>(
+            $"api/shoplists/search?text={Uri.EscapeDataString(text)}") ?? [];
+    }
+
     // lista noua (ID = 0) → POST; lista existenta → PUT
     public async Task SaveShopListAsync(ShopList slist)
     {
         HttpResponseMessage response = slist.ID == 0
             ? await client.PostAsJsonAsync("api/shoplists", slist)
             : await client.PutAsJsonAsync($"api/shoplists/{slist.ID}", slist);
+        if (response.StatusCode == HttpStatusCode.Conflict)
+            throw new HttpRequestException("Există deja o listă cu această descriere.",
+                null, HttpStatusCode.Conflict);
         response.EnsureSuccessStatusCode();
     }
 

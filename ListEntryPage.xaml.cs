@@ -23,9 +23,27 @@ public partial class ListEntryPage : ContentPage
                 "Verificați conexiunea la internet.", "OK");
             return;
         }
+        await LoadShopListsAsync();
+    }
+
+    async void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        await LoadShopListsAsync();
+    }
+
+    async void OnRefreshing(object? sender, EventArgs e)
+    {
+        await LoadShopListsAsync();
+        refreshView.IsRefreshing = false;
+    }
+
+    async Task LoadShopListsAsync()
+    {
         try
         {
-            collectionView.ItemsSource = await service.GetShopListsAsync();
+            collectionView.ItemsSource = string.IsNullOrWhiteSpace(searchBar.Text)
+                ? await service.GetShopListsAsync()
+                : await service.SearchShopListsAsync(searchBar.Text);
         }
         catch (HttpRequestException ex)
         {

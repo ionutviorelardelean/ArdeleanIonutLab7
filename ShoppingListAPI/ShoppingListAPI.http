@@ -37,3 +37,8 @@ Content-Type: application/json
   "description": "",
   "date": "2026-12-19T10:00:00"
 }
+
+###
+
+GET {{ShoppingListAPI_HostAddress}}/api/shoplists/search?text=lapte
+Accept: application/json
